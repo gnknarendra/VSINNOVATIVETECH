@@ -272,6 +272,7 @@ footer {
         <a href="#why-choose-us">Why Choose Us</a>
         <a href="#testimonials">Testimonials</a>
         <a href="#follow-us">Follow Us</a>
+        <a href="#internship">Internship</a>
         <a href="#enroll-now">Enroll Now</a>
         <a href="#contact">Contact</a>
     </nav>
@@ -481,7 +482,223 @@ footer {
         <p class="social-tagline">" Become a SAP Expert — Start Your Journey With Us Today! "</p>
     </div>
 </section>
+<!-- INTERNSHIP -->
+<section id="internship" style="background:#0f172a;">
+<style>
+    #internship .intern-intro { max-width: 900px; margin: 0 auto 10px; }
+    #internship .intern-badges { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin:25px 0 10px; }
+    #internship .intern-badge { background:rgba(59,130,246,0.12); border:1px solid rgba(59,130,246,0.4); color:#93c5fd; padding:8px 18px; border-radius:50px; font-size:14px; font-weight:700; }
+    #internship .intern-badge.green { background:rgba(16,185,129,0.12); border-color:rgba(16,185,129,0.45); color:#6ee7b7; }
+    #internship .intern-card { width:340px; text-align:left; }
+    #internship .intern-card h3 { text-align:center; font-size:20px; }
+    #internship .intern-card .tag { display:block; text-align:center; color:#facc15; font-size:13px; font-weight:700; margin-bottom:14px; letter-spacing:0.5px; }
+    #internship .intern-card h4 { color:#60a5fa; font-size:13px; margin:14px 0 6px; letter-spacing:0.5px; text-transform:uppercase; }
+    #internship .intern-card ul { margin:0; padding-left:20px; color:#94a3b8; font-size:14px; line-height:1.8; }
+    #internship .intern-sub { margin-top:60px; font-size:26px; color:#3b82f6; }
+    #internship .intern-steps { display:flex; flex-wrap:wrap; justify-content:center; gap:18px; margin-top:25px; }
+    #internship .intern-step { background:#1e293b; border-radius:12px; padding:20px 18px; width:230px; box-shadow:0 4px 16px rgba(0,0,0,0.3); }
+    #internship .intern-step b { display:block; color:#60a5fa; font-size:15px; margin-bottom:6px; }
+    #internship .intern-step span { color:#94a3b8; font-size:14px; line-height:1.7; }
+    #internship .intern-form-wrap { max-width:820px; margin:30px auto 0; background:#1e293b; border:2px solid rgba(59,130,246,0.3); border-radius:20px; padding:35px 30px; box-shadow:0 10px 40px rgba(0,0,0,0.4); text-align:left; }
+    #internship .intern-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    #internship .intern-field { display:flex; flex-direction:column; }
+    #internship .intern-field.full { grid-column:1 / -1; }
+    #internship label { font-size:13px; font-weight:700; color:#93c5fd; margin-bottom:6px; letter-spacing:0.3px; }
+    #internship input[type=text], #internship input[type=email], #internship input[type=tel],
+    #internship select, #internship textarea {
+        background:#0f172a; border:1px solid #334155; color:#e2e8f0; padding:12px 14px; border-radius:8px;
+        font-size:15px; font-family:inherit; width:100%;
+    }
+    #internship input:focus, #internship select:focus, #internship textarea:focus { outline:none; border-color:#3b82f6; box-shadow:0 0 0 3px rgba(59,130,246,0.25); }
+    #internship textarea { min-height:90px; resize:vertical; }
+    #internship .intern-check { display:flex; gap:10px; align-items:flex-start; font-size:13px; color:#94a3b8; line-height:1.6; }
+    #internship .intern-check input { margin-top:4px; }
+    #internship .intern-submit { width:100%; border:none; cursor:pointer; font-family:inherit; margin-top:8px; }
+    #internship .intern-note { font-size:13px; color:#94a3b8; text-align:center; margin:14px 0 0; }
+    /* Colour fixes: no black text anywhere in the form */
+    #internship select option { background:#0f172a; color:#facc15; font-weight:600; }
+    #internship select option[value=""] { color:#94a3b8; font-weight:400; }
+    #internship select option:checked { background:#3b82f6; color:#ffffff; }
+    #internship input::placeholder, #internship textarea::placeholder { color:#94a3b8; opacity:1; }
+    #internship input[type=text], #internship input[type=email], #internship input[type=tel],
+    #internship select, #internship textarea { color:#ffffff; color-scheme:dark; }
+    #internship input:-webkit-autofill, #internship select:-webkit-autofill, #internship textarea:-webkit-autofill {
+        -webkit-text-fill-color:#ffffff; -webkit-box-shadow:0 0 0 1000px #0f172a inset; caret-color:#ffffff;
+    }
+    #internship input[type=checkbox] { accent-color:#3b82f6; }
+    @media (max-width: 768px) {
+        #internship .intern-grid { grid-template-columns:1fr; }
+        #internship .intern-form-wrap { padding:25px 18px; }
+        #internship .intern-card { width:100%; max-width:340px; }
+    }
+</style>
+    <div class="section-inner">
+        <h2>Internship Program</h2>
+        <p class="intern-intro">VS Innovative Tech offers <strong>hands-on SAP internships</strong> for students and fresh graduates. Work on <strong>SAP ERP, ECC 6.0 and S/4HANA</strong> with practice on <strong>live SAP servers</strong>, and prepare proper <strong>project documentation</strong> in the <strong>FICO, MM and SD</strong> modules.</p>
 
+        <div class="intern-badges">
+            <span class="intern-badge">SAP ERP | ECC 6.0 | S/4HANA</span>
+            <span class="intern-badge">⏱ 20 Hours or 30 Hours</span>
+            <span class="intern-badge">🖥 Live SAP Server Practice</span>
+            <span class="intern-badge">📄 Documentation Work</span>
+            <span class="intern-badge green">✔ No Fee for Students</span>
+        </div>
+
+        <div class="card-container">
+
+            <div class="card intern-card">
+                <h3>SAP FICO Internship</h3>
+                <span class="tag">Finance &amp; Controlling</span>
+                <h4>Eligibility</h4>
+                <ul>
+                    <li>B.Com / M.Com / BBA / MBA (Finance)</li>
+                    <li>CA / CMA / CS Inter or Final students</li>
+                    <li>B.Tech / any graduate with interest in accounting</li>
+                </ul>
+                <h4>You Will Practice</h4>
+                <ul>
+                    <li>Enterprise structure, GL, AP and AR configuration</li>
+                    <li>Asset accounting and banking basics</li>
+                    <li>Controlling: cost centers and profit centers</li>
+                    <li>Real-time scenarios on ECC 6.0 and S/4HANA</li>
+                </ul>
+            </div>
+
+            <div class="card intern-card">
+                <h3>SAP MM Internship</h3>
+                <span class="tag">Materials Management</span>
+                <h4>Eligibility</h4>
+                <ul>
+                    <li>B.Tech (any branch) / MBA (Operations, Supply Chain, Logistics)</li>
+                    <li>B.Com / BBA / B.Sc / any graduate</li>
+                    <li>Interest in procurement and inventory management</li>
+                </ul>
+                <h4>You Will Practice</h4>
+                <ul>
+                    <li>Vendor master, material master and info records</li>
+                    <li>Procure-to-pay: PR, PO, GR and invoice verification</li>
+                    <li>Inventory management and valuation</li>
+                    <li>Real-time scenarios on ECC 6.0 and S/4HANA</li>
+                </ul>
+            </div>
+
+            <div class="card intern-card">
+                <h3>SAP SD Internship</h3>
+                <span class="tag">Sales &amp; Distribution</span>
+                <h4>Eligibility</h4>
+                <ul>
+                    <li>BBA / MBA (Marketing, Sales, Business Management)</li>
+                    <li>B.Com / B.Tech / any graduate</li>
+                    <li>Interest in sales, billing and customer processes</li>
+                </ul>
+                <h4>You Will Practice</h4>
+                <ul>
+                    <li>Customer master, pricing and sales document types</li>
+                    <li>Order-to-cash: inquiry, order, delivery and billing</li>
+                    <li>Shipping, credit management and output basics</li>
+                    <li>Real-time scenarios on ECC 6.0 and S/4HANA</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <h3 class="intern-sub">Internship Duration &amp; Details</h3>
+        <div class="intern-steps">
+            <div class="intern-step"><b>⏱ 20 Hours</b><span>Core concepts with focused live server practice and basic documentation.</span></div>
+            <div class="intern-step"><b>⏱ 30 Hours</b><span>Extended practice with more scenarios and detailed documentation.</span></div>
+            <div class="intern-step"><b>🖥 Live Servers</b><span>Hands-on practice on live SAP servers, not just theory.</span></div>
+            <div class="intern-step"><b>📄 Documentation</b><span>Document your configuration and process steps like a real project.</span></div>
+        </div>
+
+        <h3 class="intern-sub">Student Internship Application Form</h3>
+        <p style="margin-top:10px;">Fill in your details below to apply. Our team will contact you on the mobile number or email you provide.</p>
+
+        <div class="intern-form-wrap">
+            <form action="https://formsubmit.co/narendrag@vsinnovativetech.in" method="POST">
+                <input type="hidden" name="_subject" value="New Internship Application - VS Innovative Tech">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_template" value="table">
+                <input type="hidden" name="_next" value="https://www.vsinnovativetech.in/#internship">
+
+                <div class="intern-grid">
+                    <div class="intern-field">
+                        <label for="in-name">Full Name *</label>
+                        <input type="text" id="in-name" name="Full Name" required placeholder="Enter your full name">
+                    </div>
+                    <div class="intern-field">
+                        <label for="in-mobile">Mobile / WhatsApp Number *</label>
+                        <input type="tel" id="in-mobile" name="Mobile" required pattern="[0-9+ ]{10,14}" placeholder="10-digit mobile number">
+                    </div>
+                    <div class="intern-field">
+                        <label for="in-email">Email ID *</label>
+                        <input type="email" id="in-email" name="Email" required placeholder="you@example.com">
+                    </div>
+                    <div class="intern-field">
+                        <label for="in-college">College / University *</label>
+                        <input type="text" id="in-college" name="College" required placeholder="Your college or university name">
+                    </div>
+                    <div class="intern-field">
+                        <label for="in-degree">Degree &amp; Branch / Specialization *</label>
+                        <input type="text" id="in-degree" name="Degree and Branch" required placeholder="e.g. B.Com, B.Tech CSE, MBA Finance">
+                    </div>
+                    <div class="intern-field">
+                        <label for="in-year">Current Year / Passing Year *</label>
+                        <select id="in-year" name="Year" required>
+                            <option value="">Select</option>
+                            <option>1st Year</option>
+                            <option>2nd Year</option>
+                            <option>3rd Year</option>
+                            <option>Final Year</option>
+                            <option>Passed Out / Graduate</option>
+                        </select>
+                    </div>
+                    <div class="intern-field">
+                        <label for="in-module">SAP Module *</label>
+                        <select id="in-module" name="SAP Module" required>
+                            <option value="">Select module</option>
+                            <option>SAP FICO</option>
+                            <option>SAP MM</option>
+                            <option>SAP SD</option>
+                        </select>
+                    </div>
+                    <div class="intern-field">
+                        <label for="in-hours">Internship Period *</label>
+                        <select id="in-hours" name="Internship Hours" required>
+                            <option value="">Select period</option>
+                            <option>20 Hours</option>
+                            <option>30 Hours</option>
+                        </select>
+                    </div>
+                    <div class="intern-field">
+                        <label for="in-mode">Preferred Mode *</label>
+                        <select id="in-mode" name="Mode" required>
+                            <option value="">Select mode</option>
+                            <option>Offline (Labbipet, Vijayawada)</option>
+                            <option>Online</option>
+                        </select>
+                    </div>
+                    <div class="intern-field">
+                        <label for="in-aicte">AICTE Student ID (if available)</label>
+                        <input type="text" id="in-aicte" name="AICTE Student ID" placeholder="Optional">
+                    </div>
+                    <div class="intern-field full">
+                        <label for="in-msg">Message (optional)</label>
+                        <textarea id="in-msg" name="Message" placeholder="Any questions or preferred timings"></textarea>
+                    </div>
+                    <div class="intern-field full">
+                        <div class="intern-check">
+                            <input type="checkbox" id="in-consent" name="Consent" value="Yes" required>
+                            <label for="in-consent" style="font-weight:400; color:#94a3b8; margin:0; letter-spacing:0;">I confirm the above details are correct and agree to be contacted by VS Innovative Tech regarding this internship.</label>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="button btn-pulse intern-submit">Apply for Internship</button>
+                <p class="intern-note">Prefer to talk? Call or WhatsApp <a href="https://wa.me/919742511156" target="_blank" rel="noopener" style="color:#4da6ff;">9742511156</a> | <a href="mailto:narendrag@vsinnovativetech.in" style="color:#4da6ff;">narendrag@vsinnovativetech.in</a></p>
+            </form>
+        </div>
+    </div>
+</section>
 <!-- ENROLL NOW -->
 <section id="enroll-now" style="background:#111827; padding:80px 20px ; margin-top:160px; text-align:center;">
     <div class="section-inner">
