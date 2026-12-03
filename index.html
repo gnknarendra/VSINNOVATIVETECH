@@ -699,6 +699,31 @@ footer {
         </div>
     </div>
 </section>
+  <!-- ===== INTERNSHIP OPEN / CLOSED SWITCH ===== -->
+<script>
+  var INTERNSHIP_OPEN = false;   /* false = CLOSED , true = OPEN */
+  var INTERNSHIP_MESSAGE = "New batches will open soon.";   /* change this message anytime */
+
+  document.addEventListener('DOMContentLoaded', function () {
+    if (INTERNSHIP_OPEN) return;
+    var sec = document.getElementById('internship');
+    if (!sec) return;
+
+    var box = document.createElement('div');
+    box.style.cssText = 'max-width:820px;margin:10px auto 25px;background:rgba(239,68,68,0.12);border:2px solid rgba(239,68,68,0.55);border-radius:14px;padding:22px 26px;text-align:center;';
+    box.innerHTML = '<p style="margin:0 0 6px;font-size:22px;font-weight:800;color:#f87171;">🔒 Internship Registrations Are Currently Closed</p>'
+      + '<p style="margin:0;font-size:15px;color:#fecaca;">' + INTERNSHIP_MESSAGE
+      + ' Call / WhatsApp <a href="https://wa.me/919742511156" target="_blank" rel="noopener" style="color:#4da6ff;font-weight:700;">9742511156</a></p>';
+    var intro = sec.querySelector('.intern-intro');
+    intro.parentNode.insertBefore(box, intro);
+
+    var wrap = sec.querySelector('.intern-form-wrap');
+    wrap.style.opacity = '0.45';
+    wrap.style.pointerEvents = 'none';
+    wrap.querySelectorAll('input, select, textarea, button').forEach(function (el) { el.disabled = true; });
+  });
+</script>
+<!-- ===== END SWITCH ===== -->
 <!-- ENROLL NOW -->
 <section id="enroll-now" style="background:#111827; padding:80px 20px ; margin-top:160px; text-align:center;">
     <div class="section-inner">
