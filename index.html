@@ -768,7 +768,7 @@ footer {
     <span style="font-size:13px; color:#64748b;">All Rights Reserved © 2025 VS Innovative Tech</span>
  
 </footer>
-  <!-- ===== VSIT CHAT ASSISTANT START ===== -->
+ <!-- ===== VSIT CHAT ASSISTANT START ===== -->
 <style>
   #vsit-launch { position:fixed; right:22px; bottom:90px; z-index:2000; width:62px; height:62px; border-radius:50%; border:none; cursor:pointer; background:linear-gradient(135deg,#3b82f6,#1d4ed8); box-shadow:0 8px 24px rgba(59,130,246,0.55); display:flex; align-items:center; justify-content:center; transition:transform .2s; padding:0; }
   #vsit-launch:hover { transform:scale(1.08); }
@@ -871,6 +871,7 @@ footer {
     ['🎓','Internship'],['➕','Other']
   ];
   var ENDPOINT = 'https://formsubmit.co/ajax/narendrag@vsinnovativetech.in';
+  var SHEET_URL = ''; // paste your Google Apps Script Web app URL between the quotes
   var PHONE = '9742511156', WHATSAPP = '919742511156';
   var AVATAR = '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="vg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient></defs><circle cx="50" cy="50" r="50" fill="url(#vg)"/><text x="50" y="47" text-anchor="middle" font-size="34" font-weight="900" font-family="Segoe UI,Arial,sans-serif" fill="#fff">VS</text><text x="50" y="76" text-anchor="middle" font-size="26" font-weight="900" font-family="Segoe UI,Arial,sans-serif" fill="#facc15">IT</text></svg>';
 
@@ -967,10 +968,24 @@ footer {
 
   function submit() {
     setInput(false, 'Sending...'); progress(92);
-    fetch(ENDPOINT, {
-      method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({ _subject: 'New Chat Enquiry - VS Innovative Tech', _captcha: 'false', _template: 'table', Name: data.name, Mobile: data.mobile, Course: data.course, Page: location.href })
-    }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function () { finish(true); }).catch(function () { finish(false); });
+    var finished = false, pending = 0;
+    function end(ok) { if (finished) return; finished = true; clearTimeout(timer); finish(ok); }
+    // Stop the student waiting after 8 seconds. The requests keep running in the background.
+    var timer = setTimeout(function () { end(false); }, 8000);
+    function post(url, options) {
+      pending++;
+      options.method = 'POST'; options.keepalive = true;
+      fetch(url, options)
+        .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+        .then(function (j) { if (String(j.success) === 'false') throw 0; end(true); })
+        .catch(function () { if (--pending === 0) end(false); });
+    }
+    var fields = { Name: data.name, Mobile: data.mobile, Course: data.course, Page: location.href };
+    if (SHEET_URL) post(SHEET_URL, { body: new URLSearchParams(fields) });
+    post(ENDPOINT, {
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(Object.assign({ _subject: 'New Chat Enquiry - VS Innovative Tech', _captcha: 'false', _template: 'table' }, fields))
+    });
   }
 
   function card() {
@@ -990,7 +1005,7 @@ footer {
   function finish(ok) {
     done = true; progress(100); dot.style.display = 'none';
     var msg = ok ? 'Thank you, ' + data.name + '! 🎉 Your details are saved. Our team will call you shortly about ' + data.course + '.'
-                 : 'Thanks, ' + data.name + '. We could not save your details right now, so please tap WhatsApp below to reach us directly.';
+                 : 'Thanks, ' + data.name + '. We could not confirm your details yet, so please call us or tap WhatsApp below.';
     botSay(msg, function () { setInput(false, 'Chat completed ✔'); busy = false; }, card());
   }
 
@@ -1012,6 +1027,8 @@ footer {
 </script>
 <!-- ===== VSIT CHAT ASSISTANT END ===== -->
 
+</body>
+</html>
 </body>
 </html>
 
