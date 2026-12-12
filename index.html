@@ -757,7 +757,7 @@ footer {
   <a href="mailto:narendrag@vsinnovativetech.in" style="color:#4da6ff;">
     narendrag@vsinnovativetech.in
   </a>
-</p
+         </p>
     </div>
 </section> 
 
@@ -767,7 +767,253 @@ footer {
   
     <span style="font-size:13px; color:#64748b;">All Rights Reserved © 2025 VS Innovative Tech</span>
  
+</footer>
+  <!-- ===== VSIT CHAT ASSISTANT START ===== -->
+<style>
+  #vsit-launch { position:fixed; right:22px; bottom:90px; z-index:2000; width:62px; height:62px; border-radius:50%; border:none; cursor:pointer; background:linear-gradient(135deg,#3b82f6,#1d4ed8); box-shadow:0 8px 24px rgba(59,130,246,0.55); display:flex; align-items:center; justify-content:center; transition:transform .2s; padding:0; }
+  #vsit-launch:hover { transform:scale(1.08); }
+  #vsit-launch::before { content:""; position:absolute; inset:0; border-radius:50%; border:2px solid rgba(96,165,250,0.7); animation:vsitRing 2s ease-out infinite; }
+  @keyframes vsitRing { 0% { transform:scale(1); opacity:.9; } 100% { transform:scale(1.55); opacity:0; } }
+  #vsit-launch svg { width:30px; height:30px; }
+  #vsit-dot { position:absolute; top:-3px; right:-3px; background:#ef4444; color:#fff; font-size:12px; font-weight:700; min-width:20px; height:20px; border-radius:50px; display:flex; align-items:center; justify-content:center; border:2px solid #0f172a; }
+  #vsit-teaser { position:fixed; right:96px; bottom:98px; z-index:2000; background:#fff; color:#0f172a; padding:12px 34px 12px 16px; border-radius:14px 14px 4px 14px; font-size:14px; font-weight:600; line-height:1.4; max-width:230px; box-shadow:0 8px 28px rgba(0,0,0,0.35); display:none; font-family:'Segoe UI',sans-serif; cursor:pointer; animation:vsitPop .35s ease; }
+  #vsit-teaser.show { display:block; }
+  #vsit-teaser button { position:absolute; top:4px; right:8px; background:none; border:none; font-size:18px; color:#64748b; cursor:pointer; line-height:1; }
+  @keyframes vsitPop { from { opacity:0; transform:translateY(10px) scale(.95); } to { opacity:1; transform:none; } }
 
+  #vsit-box { position:fixed; right:22px; bottom:166px; z-index:2001; width:370px; max-width:calc(100vw - 24px); height:560px; max-height:calc(100vh - 190px); background:#0b1220; border:1px solid #1e3a5f; border-radius:20px; box-shadow:0 20px 60px rgba(0,0,0,0.65); display:none; flex-direction:column; overflow:hidden; font-family:'Segoe UI',sans-serif; }
+  #vsit-box.open { display:flex; animation:vsitPop .3s ease; }
+
+  .vsit-head { display:flex; align-items:center; gap:12px; padding:14px 16px; background:linear-gradient(135deg,#3b82f6 0%,#1d4ed8 100%); color:#fff; }
+  .vsit-head .vsit-av { width:44px; height:44px; flex-shrink:0; position:relative; }
+  .vsit-head .vsit-av svg { width:44px; height:44px; border-radius:50%; border:2px solid rgba(255,255,255,.85); }
+  .vsit-head .vsit-av i { position:absolute; right:0; bottom:0; width:12px; height:12px; background:#22c55e; border:2px solid #1d4ed8; border-radius:50%; }
+  .vsit-head .vsit-title { flex:1; min-width:0; }
+  .vsit-head b { display:block; font-size:16px; line-height:1.2; }
+  .vsit-head small { font-size:12px; opacity:.92; }
+  .vsit-head button { background:rgba(255,255,255,.18); border:none; color:#fff; width:32px; height:32px; border-radius:50%; font-size:20px; cursor:pointer; line-height:1; }
+  .vsit-head button:hover { background:rgba(255,255,255,.32); }
+
+  .vsit-progress { height:4px; background:#12203a; }
+  .vsit-progress span { display:block; height:100%; width:0; background:linear-gradient(90deg,#22c55e,#facc15); transition:width .5s ease; }
+
+  #vsit-msgs { flex:1; overflow-y:auto; padding:16px 14px 6px; display:flex; flex-direction:column; gap:12px; background:radial-gradient(circle at top, #111c33 0%, #0b1220 70%); scroll-behavior:smooth; }
+  #vsit-msgs::-webkit-scrollbar { width:6px; } #vsit-msgs::-webkit-scrollbar-thumb { background:#24385c; border-radius:6px; }
+  .vsit-row { display:flex; gap:8px; align-items:flex-end; animation:vsitPop .3s ease; }
+  .vsit-row.user { justify-content:flex-end; }
+  .vsit-row .vsit-mini svg { width:28px; height:28px; border-radius:50%; display:block; }
+  .vsit-col { display:flex; flex-direction:column; max-width:78%; }
+  .vsit-row.user .vsit-col { align-items:flex-end; }
+  .vsit-bub { padding:11px 14px; border-radius:16px; font-size:14.5px; line-height:1.55; color:#e2e8f0; background:#1a2742; border-bottom-left-radius:4px; word-wrap:break-word; }
+  .vsit-row.user .vsit-bub { background:linear-gradient(135deg,#3b82f6,#2563eb); color:#fff; border-radius:16px; border-bottom-right-radius:4px; }
+  .vsit-time { font-size:11px; color:#64748b; margin-top:4px; padding:0 4px; }
+
+  .vsit-typing { display:flex; gap:5px; padding:13px 15px; background:#1a2742; border-radius:16px; border-bottom-left-radius:4px; width:fit-content; }
+  .vsit-typing span { width:8px; height:8px; border-radius:50%; background:#60a5fa; animation:vsitBounce 1.2s infinite; }
+  .vsit-typing span:nth-child(2) { animation-delay:.18s; } .vsit-typing span:nth-child(3) { animation-delay:.36s; }
+  @keyframes vsitBounce { 0%,60%,100% { transform:translateY(0); opacity:.5; } 30% { transform:translateY(-6px); opacity:1; } }
+
+  #vsit-chips { display:flex; flex-wrap:wrap; gap:7px; padding:6px 14px 10px; max-height:150px; overflow-y:auto; }
+  #vsit-chips button { background:rgba(59,130,246,0.1); border:1px solid rgba(96,165,250,0.55); color:#bfdbfe; border-radius:50px; padding:8px 13px; font-size:13px; font-weight:600; font-family:inherit; cursor:pointer; transition:all .15s; }
+  #vsit-chips button:hover { background:#3b82f6; color:#fff; transform:translateY(-1px); }
+
+  .vsit-card { background:#0f1b33; border:1px solid #24385c; border-radius:14px; padding:12px 14px; margin-top:2px; }
+  .vsit-card p { margin:0 0 5px; font-size:13.5px; color:#cbd5e1; line-height:1.5; }
+  .vsit-card p b { color:#93c5fd; }
+  .vsit-actions { display:flex; gap:10px; margin-top:12px; align-items:center; }
+  .vsit-actions a.call { flex:1; text-align:center; padding:12px 10px; border-radius:50px; font-size:14px; font-weight:700; text-decoration:none; color:#fff; background:linear-gradient(135deg,#3b82f6,#1d4ed8); }
+  .vsit-actions a.wa { flex:0 0 46px; width:46px; height:46px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg,#25d366,#128c7e); box-shadow:0 4px 14px rgba(37,211,102,.45); text-decoration:none; }
+  .vsit-actions a.wa svg { width:26px; height:26px; fill:#fff; }
+
+  #vsit-form { display:flex; align-items:center; gap:8px; padding:10px 12px; background:#0f1b33; border-top:1px solid #1e3a5f; }
+  #vsit-input { flex:1; min-width:0; background:#0b1220; border:1.5px solid #24385c; color:#fff; border-radius:50px; padding:11px 16px; font-size:14.5px; font-family:inherit; }
+  #vsit-input:focus { outline:none; border-color:#3b82f6; box-shadow:0 0 0 3px rgba(59,130,246,.22); }
+  #vsit-input::placeholder { color:#7c8db0; }
+  #vsit-send { width:42px; height:42px; border-radius:50%; border:none; cursor:pointer; background:linear-gradient(135deg,#3b82f6,#1d4ed8); display:flex; align-items:center; justify-content:center; flex-shrink:0; padding:0; }
+  #vsit-send svg { width:19px; height:19px; margin-left:2px; }
+  #vsit-send:disabled, #vsit-input:disabled { opacity:.45; cursor:not-allowed; }
+  .vsit-foot { text-align:center; font-size:11px; color:#5b6b8c; padding:0 0 8px; background:#0f1b33; }
+
+  @media (max-width:520px) {
+    #vsit-box { right:12px; bottom:160px; width:calc(100vw - 24px); height:calc(100vh - 190px); }
+    #vsit-teaser { right:92px; max-width:190px; }
+  }
+</style>
+
+<div id="vsit-teaser"><button type="button" id="vsit-teaser-x" aria-label="Dismiss">×</button><span id="vsit-teaser-t">Hi! 👋 Need help choosing the right SAP course?</span></div>
+
+<button id="vsit-launch" type="button" aria-label="Open chat">
+  <svg viewBox="0 0 24 24" fill="#fff"><path d="M4 3h16a2 2 0 012 2v10a2 2 0 01-2 2H9l-5 4v-4H4a2 2 0 01-2-2V5a2 2 0 012-2z"/><circle cx="8" cy="10" r="1.3" fill="#2563eb"/><circle cx="12" cy="10" r="1.3" fill="#2563eb"/><circle cx="16" cy="10" r="1.3" fill="#2563eb"/></svg>
+  <span id="vsit-dot">1</span>
+</button>
+
+<div id="vsit-box" role="dialog" aria-label="Chat with VS Innovative Tech">
+  <div class="vsit-head">
+    <div class="vsit-av" id="vsit-head-av"><i></i></div>
+    <div class="vsit-title"><b>VSIT Assistant</b><small>● Online · Replies instantly</small></div>
+    <button type="button" id="vsit-min" aria-label="Close chat">×</button>
+  </div>
+  <div class="vsit-progress"><span id="vsit-bar"></span></div>
+  <div id="vsit-msgs"></div>
+  <div id="vsit-chips"></div>
+  <form id="vsit-form" autocomplete="off">
+    <input id="vsit-input" type="text" placeholder="Type your answer..." aria-label="Your answer" />
+    <button id="vsit-send" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" fill="#fff"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg></button>
+  </form>
+  <div class="vsit-foot">🔒 Your details are safe · VS Innovative Tech</div>
+</div>
+
+<script>
+(function () {
+  var COURSES = [
+    ['💰','SAP FICO'],['📦','SAP MM'],['🛒','SAP SD'],['💻','SAP ABAP'],['⚡','SAP S/4 HANA'],['👥','SuccessFactors'],
+    ['🏭','SAP PP'],['🏬','SAP WM'],['🧑‍💼','SAP HCM'],['📊','Tally Prime'],
+    ['🎓','Internship'],['➕','Other']
+  ];
+  var ENDPOINT = 'https://formsubmit.co/ajax/narendrag@vsinnovativetech.in';
+  var PHONE = '9742511156', WHATSAPP = '919742511156';
+  var AVATAR = '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="vg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient></defs><circle cx="50" cy="50" r="50" fill="url(#vg)"/><text x="50" y="47" text-anchor="middle" font-size="34" font-weight="900" font-family="Segoe UI,Arial,sans-serif" fill="#fff">VS</text><text x="50" y="76" text-anchor="middle" font-size="26" font-weight="900" font-family="Segoe UI,Arial,sans-serif" fill="#facc15">IT</text></svg>';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var launch = $('vsit-launch'), box = $('vsit-box'), msgs = $('vsit-msgs'), chips = $('vsit-chips'),
+      form = $('vsit-form'), input = $('vsit-input'), send = $('vsit-send'), bar = $('vsit-bar'),
+      dot = $('vsit-dot'), teaser = $('vsit-teaser');
+
+  $('vsit-head-av').insertAdjacentHTML('afterbegin', AVATAR);
+
+  var step = 0, data = { name: '', mobile: '', course: '' }, started = false, done = false, busy = false;
+
+  function now() { try { return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } }
+  function scroll() { msgs.scrollTop = msgs.scrollHeight; }
+  function progress(p) { bar.style.width = p + '%'; }
+  function setInput(on, ph, type) { input.disabled = !on; send.disabled = !on; input.placeholder = ph || 'Type your answer...'; input.type = type || 'text'; if (on) input.focus(); }
+  function clearChips() { chips.innerHTML = ''; }
+
+  function row(who) {
+    var r = document.createElement('div'); r.className = 'vsit-row ' + who;
+    if (who === 'bot') { var m = document.createElement('div'); m.className = 'vsit-mini'; m.innerHTML = AVATAR; r.appendChild(m); }
+    var c = document.createElement('div'); c.className = 'vsit-col'; r.appendChild(c);
+    msgs.appendChild(r); return { row: r, col: c };
+  }
+  function userSay(text) {
+    var o = row('user'), b = document.createElement('div'); b.className = 'vsit-bub'; b.textContent = text; o.col.appendChild(b);
+    var t = document.createElement('div'); t.className = 'vsit-time'; t.textContent = now(); o.col.appendChild(t); scroll();
+  }
+  function botSay(text, cb, extra) {
+    var o = row('bot'), typ = document.createElement('div'); typ.className = 'vsit-typing'; typ.innerHTML = '<span></span><span></span><span></span>';
+    o.col.appendChild(typ); scroll();
+    setTimeout(function () {
+      o.col.removeChild(typ);
+      var b = document.createElement('div'); b.className = 'vsit-bub'; b.textContent = text; o.col.appendChild(b);
+      if (extra) o.col.appendChild(extra);
+      var t = document.createElement('div'); t.className = 'vsit-time'; t.textContent = now(); o.col.appendChild(t);
+      scroll(); if (cb) cb();
+    }, Math.min(500 + text.length * 8, 1300));
+  }
+
+  function showCourses() {
+    clearChips();
+    COURSES.forEach(function (c) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = c[0] + ' ' + c[1];
+      b.onclick = function () { if (!busy) handle(c[1]); };
+      chips.appendChild(b);
+    });
+    scroll();
+  }
+
+  function start() {
+    if (started) return; started = true; progress(8);
+    botSay('Hi 👋 Welcome to VS Innovative Tech, Vijayawada! I\'m your virtual assistant.', function () {
+      botSay('Which course or program are you interested in? Please tap one below 👇', function () { showCourses(); setInput(false, 'Choose a course above'); });
+    });
+  }
+
+  function courseReply(c) {
+    if (c === 'Internship') {
+      var closed = (typeof INTERNSHIP_OPEN !== 'undefined' && !INTERNSHIP_OPEN);
+      return closed ? 'Our internship registrations are currently closed, but I can note your details for the next batch.'
+                    : 'Great! Our internship covers SAP FICO, MM and SD on live servers.';
+    }
+    return 'Great choice! 👍 ' + c + ' it is.';
+  }
+
+  function askName() {
+    botSay(courseReply(data.course), function () {
+      botSay('May I know your name?', function () { setInput(true, 'Type your name...'); busy = false; step = 1; });
+    });
+  }
+
+  function handle(answer) {
+    answer = (answer || '').trim(); if (!answer || done || busy) return;
+    busy = true; input.value = '';
+    if (step === 0) {
+      userSay(answer); clearChips(); progress(33);
+      if (answer === 'Other') {
+        setInput(false, 'Please wait...');
+        botSay('Sure! Please type the course name you are looking for.', function () { setInput(true, 'Type course name...'); busy = false; step = 5; });
+      } else { data.course = answer; setInput(false, 'Please wait...'); askName(); }
+    } else if (step === 5) {
+      data.course = answer.slice(0, 80); userSay(answer); setInput(false, 'Please wait...'); askName();
+    } else if (step === 1) {
+      data.name = answer.slice(0, 60); userSay(answer); setInput(false, 'Please wait...'); progress(66);
+      botSay('Nice to meet you, ' + data.name + '! 😊 Please share your mobile number so our team can call you.', function () { setInput(true, '10-digit mobile number', 'tel'); busy = false; step = 2; });
+    } else if (step === 2) {
+      var d = answer.replace(/\D/g, ''); if (d.length > 10 && d.indexOf('91') === 0) d = d.slice(2);
+      userSay(answer);
+      if (!/^[6-9]\d{9}$/.test(d)) { botSay('That number doesn\'t look right. Please enter a valid 10-digit mobile number.', function () { busy = false; input.focus(); }); return; }
+      data.mobile = d; setInput(false, 'Sending...'); submit();
+    }
+  }
+
+  function submit() {
+    setInput(false, 'Sending...'); progress(92);
+    fetch(ENDPOINT, {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ _subject: 'New Chat Enquiry - VS Innovative Tech', _captcha: 'false', _template: 'table', Name: data.name, Mobile: data.mobile, Course: data.course, Page: location.href })
+    }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function () { finish(true); }).catch(function () { finish(false); });
+  }
+
+  function card() {
+    var c = document.createElement('div'); c.className = 'vsit-card';
+    [['Name', data.name], ['Mobile', data.mobile], ['Course', data.course]].forEach(function (p) {
+      var e = document.createElement('p'), k = document.createElement('b'); k.textContent = p[0] + ': ';
+      e.appendChild(k); e.appendChild(document.createTextNode(p[1])); c.appendChild(e);
+    });
+    var a = document.createElement('div'); a.className = 'vsit-actions';
+    var call = document.createElement('a'); call.className = 'call'; call.href = 'tel:' + PHONE; call.textContent = '📞 Please call: ' + PHONE;
+    var wa = document.createElement('a'); wa.className = 'wa'; wa.target = '_blank'; wa.rel = 'noopener'; wa.title = 'Chat on WhatsApp'; wa.setAttribute('aria-label', 'Chat on WhatsApp');
+    wa.innerHTML = '<svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>';
+    wa.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent('Hi, I am ' + data.name + '. I am interested in ' + data.course + '. My mobile: ' + data.mobile);
+    a.appendChild(call); a.appendChild(wa); c.appendChild(a); return c;
+  }
+
+  function finish(ok) {
+    done = true; progress(100); dot.style.display = 'none';
+    var msg = ok ? 'Thank you, ' + data.name + '! 🎉 Your details are saved. Our team will call you shortly about ' + data.course + '.'
+                 : 'Thanks, ' + data.name + '. We could not save your details right now, so please tap WhatsApp below to reach us directly.';
+    botSay(msg, function () { setInput(false, 'Chat completed ✔'); busy = false; }, card());
+  }
+
+  function open() { box.classList.add('open'); teaser.classList.remove('show'); dot.style.display = 'none'; start(); try { sessionStorage.setItem('vsitTeaser', '1'); } catch (e) {} }
+  function close() { box.classList.remove('open'); }
+  launch.onclick = function () { box.classList.contains('open') ? close() : open(); };
+  $('vsit-min').onclick = close;
+  $('vsit-teaser-x').onclick = function (e) { e.stopPropagation(); teaser.classList.remove('show'); try { sessionStorage.setItem('vsitTeaser', '1'); } catch (x) {} };
+  teaser.onclick = open;
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  form.addEventListener('submit', function (e) { e.preventDefault(); handle(input.value); });
+  setInput(false, 'Type your answer...');
+
+  setTimeout(function () {
+    var seen = false; try { seen = sessionStorage.getItem('vsitTeaser') === '1'; } catch (e) {}
+    if (!seen && !box.classList.contains('open')) teaser.classList.add('show');
+  }, 3500);
+})();
+</script>
+<!-- ===== VSIT CHAT ASSISTANT END ===== -->
+
+</body>
+</html>
 
 
 
