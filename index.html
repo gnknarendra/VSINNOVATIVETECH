@@ -275,59 +275,7 @@ footer {
         <a href="#contact">Contact</a>
     </nav>
 </header>
-     <!-- ===== MENU STYLE (bold, high impact) START ===== -->
-<style>
-  header nav a {
-    position: relative;
-    color: #ffffff;
-    font-weight: 800;
-    font-size: 16.5px;
-    letter-spacing: 0.4px;
-    padding: 9px 14px;
-    margin-left: 6px;
-    border-radius: 10px;
-    text-decoration: none;
-    transition: background .25s, color .25s, transform .2s, box-shadow .25s;
-  }
-  header nav a::after {
-    content: ""; position: absolute; left: 14px; right: 14px; bottom: 3px; height: 3px; border-radius: 3px;
-    background: linear-gradient(90deg, #60a5fa, #3b82f6);
-    transform: scaleX(0); transform-origin: left; transition: transform .25s;
-  }
-  header nav a:hover { color: #ffffff; background: rgba(59,130,246,.22); transform: translateY(-2px); }
-  header nav a:hover::after, header nav a.active::after { transform: scaleX(1); }
-  header nav a.active { color: #ffffff; background: rgba(59,130,246,.3); }
-
-  /* Contact tab = call-to-action button */
-  header nav a[href="#contact"] { margin-left: 14px; background: linear-gradient(135deg, #3b82f6, #1d4ed8); box-shadow: 0 4px 16px rgba(59,130,246,.5); }
-  header nav a[href="#contact"]:hover { background: linear-gradient(135deg, #60a5fa, #2563eb); box-shadow: 0 6px 22px rgba(59,130,246,.7); }
-  header nav a[href="#contact"]::after { display: none; }
-
-  @media (max-width: 768px) {
-    header nav a { font-size: 13px; padding: 10px 4px; margin-left: 0; background: rgba(255,255,255,.07); line-height: 1.25; letter-spacing: 0; }
-    header nav a::after { display: none; }
-    header nav a[href="#contact"] { margin-left: 0; }
-  }
-</style>
-<script>
-  /* Highlights the tab of the section you are reading */
-  document.addEventListener('DOMContentLoaded', function () {
-    var links = document.querySelectorAll('header nav a[href^="#"]');
-    var map = {};
-    links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
-    if (!('IntersectionObserver' in window)) return;
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        links.forEach(function (a) { a.classList.remove('active'); });
-        if (map[e.target.id]) map[e.target.id].classList.add('active');
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    Object.keys(map).forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
-  });
-</script>
-<!-- ===== MENU STYLE END ===== -->
- 
+    
       <section id="home" class="hero">
 <section id="home" class="hero">
     <div class="hero-overlay">
