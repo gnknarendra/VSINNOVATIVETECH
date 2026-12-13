@@ -327,62 +327,7 @@ footer {
   });
 </script>
 <!-- ===== MENU STYLE END ===== -->
-  <!-- ===== MOBILE HOME SCREEN FIX START ===== -->
-<style>
-  @media (max-width: 768px) {
-    .hero {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: calc(100vh - 150px);
-      padding: 24px 14px;
-    }
-    .hero-overlay {
-      display: block;
-      width: 100%;
-      max-width: 100%;
-      padding: 32px 18px;
-    }
-    .hero-overlay h1 {
-      font-size: clamp(24px, 7.2vw, 34px);
-      white-space: normal;
-      line-height: 1.25;
-    }
-    .hero-overlay h3 { font-size: 19px; }
-    .hero-overlay p { font-size: 16px; line-height: 1.7; }
-    .hero-overlay .button {
-      display: block;
-      width: 100%;
-      margin: 14px 0 0 !important;
-      padding: 15px 10px;
-      font-size: 17px;
-      text-align: center;
-    }
-  }
-</style>
-<script>
-  /* Makes the Home screen exactly fill the phone screen below the menu */
-  (function () {
-    var lastW = 0;
-    function fit(force) {
-      var hero = document.querySelector('.hero'), head = document.querySelector('header');
-      if (!hero || !head) return;
-      if (window.innerWidth <= 768) {
-        if (!force && window.innerWidth === lastW) return;
-        lastW = window.innerWidth;
-        hero.style.minHeight = (window.innerHeight - head.offsetHeight) + 'px';
-      } else {
-        hero.style.minHeight = '';
-      }
-    }
-    document.addEventListener('DOMContentLoaded', function () { fit(true); });
-    window.addEventListener('load', function () { fit(true); });
-    window.addEventListener('resize', function () { fit(false); });
-    window.addEventListener('orientationchange', function () { setTimeout(function () { fit(true); }, 300); });
-  })();
-</script>
-<!-- ===== MOBILE HOME SCREEN FIX END ===== -->
-
+ 
       <section id="home" class="hero">
 <section id="home" class="hero">
     <div class="hero-overlay">
