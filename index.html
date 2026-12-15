@@ -678,7 +678,7 @@ footer {
                     </div>
                     <div class="intern-field">
                         <label for="in-aicte">AICTE Student ID *</label>
-                        <input type="text" id="in-aicte" name="AICTE Student ID" placeholder="Enter your AICTE Student ID" required minlength="8" pattern="(?=.*[0-9])[A-Za-z0-9]{8,}" title="Enter your AICTE Student ID (letters and numbers, not your name)">
+                        <input type="text" id="in-aicte" name="AICTE Student ID" placeholder="e.g. STU123456789" required minlength="8" pattern="^(STU|stu)[0-9]{5,15}$" title="Please enter a valid AICTE Student ID starting with STU followed by numbers (e.g., STU123456789)" />
                     </div>
                     <div class="intern-field full">
                         <label for="in-msg">Message (optional)</label>
@@ -693,9 +693,8 @@ footer {
                 </div>
 
                 <button type="submit" class="button btn-pulse intern-submit">Apply for Internship</button>
-                <p class="intern-note">No AICTE Student ID? Register free at <a href="https://internship.aicte-india.org" target="_blank" rel="noopener" style="color:#4da6ff;">internship.aicte-india.org</a>, or WhatsApp your college internship letter to 9742511156.</p>
-                <p class="intern-note">Prefer to talk? Call or WhatsApp <a href="https://wa.me/919742511156" target="_blank" rel="noopener" style="color:#4da6ff;">9742511156</a> | <a href="mailto:narendrag@vsinnovativetech.in" style="color:#4da6ff;">narendrag@vsinnovativetech.in</a></p>
-            </form>
+                <p class="intern-note">No AICTE Student ID? Register free at <a href="https://internship.aicte-india.org" target="_blank" rel="noopener" style="color:#4da6ff;">internship.aicte-india.org</a></p>
+                 </form>
         </div>
     </div>
 </section>
