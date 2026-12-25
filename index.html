@@ -922,14 +922,19 @@ footer {
 })();
 </script>
 <!-- ===== VSIT CHAT ASSISTANT END ===== -->
-  </script>
+    </script>
   <!-- ==== VSIT CHAT ASSISTANT END ==== -->
   <script>
     function setupMobileTabs() {
       if (window.innerWidth <= 768) {
+        const homeSec = document.getElementById('home');
+        if (homeSec) {
+          homeSec.style.minHeight = 'calc(100vh - 95px)';
+        }
+
         const sections = document.querySelectorAll('section');
-        sections.forEach((sec, index) => {
-          if (index !== 0) sec.style.display = 'none';
+        sections.forEach(sec => {
+          if (sec.id !== 'home') sec.style.display = 'none';
         });
 
         document.querySelectorAll('nav a[href^="#"]').forEach(link => {
@@ -951,5 +956,4 @@ footer {
 </body>
 </html>
 
-</body>
-</html>
+
