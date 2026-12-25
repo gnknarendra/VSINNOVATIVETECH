@@ -899,7 +899,7 @@ footer {
     function finish(msg) {
       if (r !== run) return;
       step = 'done'; bubble(msg);
-      var w = document.createElement('div'); w.className = 'vsit-chips';
+      var w = document.createElement('div'); w.className = 'vsit-chips'; w.style.display = 'none';
       var a = document.createElement('a'); a.target = '_blank'; a.rel = 'noopener';
       a.href = 'https://wa.me/919742511156?text=' + encodeURIComponent('Hi, I am ' + d.name + '. I am interested in ' + d.course + '. My mobile: ' + d.mobile);
       a.style.cssText = 'background:#128c7e;color:#fff;padding:10px 16px;border-radius:50px;font-weight:700;font-size:14px;text-decoration:none';
