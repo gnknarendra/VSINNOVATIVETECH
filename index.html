@@ -922,6 +922,34 @@ footer {
 })();
 </script>
 <!-- ===== VSIT CHAT ASSISTANT END ===== -->
+  </script>
+  <!-- ==== VSIT CHAT ASSISTANT END ==== -->
+  <script>
+    function setupMobileTabs() {
+      if (window.innerWidth <= 768) {
+        const sections = document.querySelectorAll('section');
+        sections.forEach((sec, index) => {
+          if (index !== 0) sec.style.display = 'none';
+        });
+
+        document.querySelectorAll('nav a[href^="#"]').forEach(link => {
+          link.addEventListener('click', function (e) {
+            const targetId = this.getAttribute('href').substring(1);
+            const target = document.getElementById(targetId);
+            if (target) {
+              e.preventDefault();
+              sections.forEach(sec => sec.style.display = 'none');
+              target.style.display = 'block';
+              window.scrollTo(0, 0);
+            }
+          });
+        });
+      }
+    }
+    window.addEventListener('DOMContentLoaded', setupMobileTabs);
+  </script>
+</body>
+</html>
 
 </body>
 </html>
