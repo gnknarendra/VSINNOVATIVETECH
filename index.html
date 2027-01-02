@@ -751,7 +751,7 @@ footer {
 <script>
 (function () {
   var COURSES = ['SAP FICO','SAP MM','SAP SD','SAP PP','SAP EWM','SAP WM','SAP ABAP','SAP S/4 HANA','SAP HCM','SuccessFactors','Tally Prime','Internship','Other'];
-  var ENDPOINT = 'https://formsubmit.co/ajax/a11e4af42fc3a023f44b85d88c2cbe10';
+  var ENDPOINT = 'https://api.web3forms.com/submit';
   var $ = function (id) { return document.getElementById(id); };
   var box = $('vsit-box'), msgs = $('vsit-msgs'), input = $('vsit-input');
   var step, data, run = 0;
@@ -836,7 +836,7 @@ footer {
     }
     fetch(ENDPOINT, {
       method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({ _subject: 'New Chat Enquiry - VS Innovative Tech', _captcha: 'false', _template: 'table', Name: d.name, Mobile: d.mobile, Course: d.course, Page: location.href })
+      body: JSON.stringify({ access_key: 'PASTE-YOUR-ACCESS-KEY', subject: 'New Chat Enquiry - VS Innovative Tech', Name: d.name, Mobile: d.mobile, Course: d.course, Page: location.href })
     }).then(function (res) { if (!res.ok) throw 0; return res.json(); })
       .then(function (j) { if (String(j.success) === 'false') throw 0; finish('Thank you, ' + d.name + '! 🎉 Our team will call you about ' + d.course + '.'); })
       .catch(function () { finish('Sorry ' + d.name + ', we could not save your details. Please send them on WhatsApp.'); });
